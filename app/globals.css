@@ -1,0 +1,1493 @@
+@import "tailwindcss";
+
+:root {
+  --app-bg: #07101c;
+  --board-bg: #071321;
+  --panel: #0d1b2b;
+  --panel-strong: #10253a;
+  --line: #223b52;
+  --line-soft: #172c40;
+  --text: #f2f7fb;
+  --muted: #8ca2b6;
+  --cyan: #2ed5ff;
+  --green: #38df91;
+  --amber: #ffb648;
+  --red: #ff5f70;
+  --blue: #5b8cff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--text);
+}
+
+body,
+button,
+input {
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+}
+
+button,
+input,
+summary {
+  outline: none;
+}
+
+button,
+summary,
+.file-action {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+.simulator-app {
+  min-height: 100vh;
+  background: var(--app-bg);
+}
+
+.app-toolbar {
+  min-height: 72px;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--line);
+  background: #0a1725;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.app-identity,
+.toolbar-actions,
+.save-indicator,
+.board-header,
+.machine-status,
+.actual-number,
+.actual-submetrics,
+.attainment-block > div:first-child,
+.shift-progress > div:first-child,
+.takt-card,
+.section-title,
+.speed-row,
+.test-header,
+.console-heading {
+  display: flex;
+  align-items: center;
+}
+
+.app-identity {
+  gap: 12px;
+  min-width: 0;
+}
+
+.app-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #2d6783;
+  background: #0b2638;
+  color: var(--cyan);
+  font: 800 15px/1 "Bahnschrift", "Segoe UI", sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.app-identity div,
+.save-indicator div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-identity strong {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.app-identity span:not(.app-mark),
+.save-indicator span,
+.section-title p,
+.test-header p,
+.event-row p {
+  color: var(--muted);
+}
+
+.app-identity span:not(.app-mark) {
+  margin-top: 3px;
+  font-size: 11px;
+}
+
+.toolbar-actions {
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.save-indicator {
+  gap: 9px;
+  min-width: 236px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  background: #0b1927;
+}
+
+.save-indicator strong {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.save-indicator span:not(.status-dot) {
+  margin-top: 2px;
+  font: 10px/1.3 "Bahnschrift", monospace;
+}
+
+.status-dot,
+.status-lamp {
+  display: inline-block;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--amber);
+  box-shadow: 0 0 0 4px rgba(255, 182, 72, 0.12);
+}
+
+.save-indicator.safe .status-dot {
+  background: var(--green);
+  box-shadow: 0 0 0 4px rgba(56, 223, 145, 0.12);
+}
+
+.save-indicator.error .status-dot {
+  background: var(--red);
+  box-shadow: 0 0 0 4px rgba(255, 95, 112, 0.12);
+}
+
+.toolbar-button,
+.primary-action,
+.secondary-action,
+.danger-action,
+.power-box button {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  background: #13283b;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, transform 120ms ease;
+}
+
+.toolbar-button:hover,
+.secondary-action:hover {
+  border-color: var(--cyan);
+  background: #173349;
+}
+
+button:active,
+.file-action:active {
+  transform: translateY(1px);
+}
+
+.simulator-workspace {
+  height: calc(100vh - 72px);
+  min-height: 620px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(760px, 1fr) 400px;
+  gap: 14px;
+}
+
+.board-stage {
+  position: relative;
+  container-type: size;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #234058;
+  background: #040b13;
+}
+
+.line-board {
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  display: grid;
+  grid-template-rows: 82px auto minmax(0, 1fr) 116px;
+  background: var(--board-bg);
+  border: 7px solid #0d1b28;
+  box-shadow: inset 0 0 0 1px #29465e;
+}
+
+.board-header {
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  background: #0b1a29;
+  gap: 18px;
+}
+
+.board-title-block {
+  min-width: 0;
+  margin-right: auto;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--cyan);
+  font: 700 9px/1.2 "Bahnschrift", "Segoe UI", sans-serif;
+  letter-spacing: 0.18em;
+}
+
+.board-title-block h1 {
+  margin: 5px 0 0;
+  font-size: clamp(18px, 1.7vw, 30px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.machine-status {
+  gap: 8px;
+  border: 1px solid #365067;
+  padding: 8px 12px;
+  background: #0b1722;
+  color: #dce8f2;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-lamp {
+  width: 10px;
+  height: 10px;
+  background: var(--amber);
+  box-shadow: 0 0 10px rgba(255, 182, 72, 0.7);
+}
+
+.machine-status.success .status-lamp {
+  background: var(--green);
+  box-shadow: 0 0 10px rgba(56, 223, 145, 0.7);
+}
+
+.machine-status.danger .status-lamp {
+  background: var(--red);
+  box-shadow: 0 0 10px rgba(255, 95, 112, 0.7);
+}
+
+.board-header time {
+  color: #c7d6e2;
+  font: 700 clamp(11px, 1vw, 16px)/1 "Bahnschrift", "Microsoft YaHei UI", monospace;
+  white-space: nowrap;
+}
+
+.board-alert {
+  min-height: 30px;
+  padding: 6px 18px;
+  border-bottom: 1px solid #7b5b23;
+  background: #35280f;
+  color: #ffd487;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.board-alert.danger {
+  border-color: #793643;
+  background: #35151c;
+  color: #ff9ba7;
+}
+
+.board-body {
+  min-height: 0;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: minmax(210px, 0.83fr) minmax(280px, 1.28fr) minmax(210px, 0.82fr);
+  gap: 14px;
+}
+
+.product-panel,
+.actual-panel,
+.target-panel > div {
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.product-panel {
+  min-width: 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-row {
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.info-row span,
+.metric-label,
+.target-card > span,
+.takt-card span,
+.footer-stat > span,
+.shift-progress span,
+.actual-submetrics span,
+.attainment-block span {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(9px, 0.75vw, 12px);
+}
+
+.info-row strong {
+  display: block;
+  margin-top: 5px;
+  font-size: clamp(13px, 1.1vw, 20px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.vehicle-frame {
+  min-height: 130px;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #2a465d;
+  background: #eaf0f4;
+}
+
+.vehicle-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vehicle-empty {
+  width: 78%;
+  color: #3e5362;
+  text-align: center;
+}
+
+.vehicle-line {
+  display: block;
+  padding: 24px 8px 12px;
+  border-bottom: 4px solid #8ca4b2;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.vehicle-empty small {
+  display: block;
+  margin-top: 12px;
+  font-size: 10px;
+}
+
+.shift-progress > div:first-child,
+.attainment-block > div:first-child {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.shift-progress strong,
+.attainment-block strong {
+  font: 700 14px/1 "Bahnschrift", monospace;
+}
+
+.progress-track,
+.attainment-track {
+  height: 6px;
+  margin-top: 9px;
+  overflow: hidden;
+  background: #172a3b;
+}
+
+.progress-track span,
+.attainment-track span {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+}
+
+.shift-progress > small {
+  display: block;
+  margin-top: 7px;
+  color: #6f899e;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.actual-panel {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  box-shadow: inset 0 3px 0 var(--cyan);
+}
+
+.metric-label {
+  color: #a9c0d2;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.actual-number {
+  min-width: 0;
+  justify-content: center;
+  margin: clamp(12px, 2.2vh, 28px) 0;
+}
+
+.actual-number strong {
+  color: var(--cyan);
+  font: 800 clamp(72px, 9.3vw, 170px)/0.82 "Bahnschrift", "Arial Narrow", sans-serif;
+  letter-spacing: -0.055em;
+  text-shadow: 0 0 22px rgba(46, 213, 255, 0.18);
+}
+
+.actual-number span {
+  align-self: flex-end;
+  margin: 0 0 7px 10px;
+  color: #92aec1;
+  font: 700 clamp(11px, 1vw, 18px)/1 "Bahnschrift", sans-serif;
+}
+
+.actual-submetrics {
+  align-items: stretch;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.actual-submetrics > div {
+  width: 50%;
+  padding: 12px 8px;
+}
+
+.actual-submetrics > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.actual-submetrics strong {
+  display: block;
+  margin-top: 4px;
+  font: 700 clamp(22px, 2.2vw, 42px)/1 "Bahnschrift", sans-serif;
+}
+
+.actual-submetrics .negative strong,
+.danger-stat strong {
+  color: var(--red);
+}
+
+.actual-submetrics .positive strong {
+  color: var(--green);
+}
+
+.attainment-block {
+  margin-top: 18px;
+}
+
+.attainment-block strong {
+  color: var(--green);
+  font-size: clamp(18px, 1.8vw, 34px);
+}
+
+.attainment-track {
+  height: 8px;
+}
+
+.attainment-track span {
+  background: var(--green);
+}
+
+.target-panel {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 0.8fr 0.8fr 1.4fr;
+  gap: 12px;
+}
+
+.target-card {
+  position: relative;
+  padding: 15px 18px;
+  overflow: hidden;
+}
+
+.target-card.primary {
+  border-left: 4px solid var(--blue);
+}
+
+.target-card strong {
+  display: inline-block;
+  margin-top: 5px;
+  font: 800 clamp(34px, 3.4vw, 66px)/0.95 "Bahnschrift", sans-serif;
+}
+
+.target-card small {
+  margin-left: 8px;
+  color: var(--muted);
+  font: 700 11px/1 "Bahnschrift", sans-serif;
+}
+
+.takt-card {
+  position: relative;
+  padding: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-content: center;
+  border-color: #2d637d !important;
+  background: #0a2231 !important;
+  text-align: center;
+}
+
+.takt-card > div {
+  width: 100%;
+}
+
+.takt-card span {
+  color: #b7d7e5;
+  font-weight: 700;
+}
+
+.takt-card small {
+  display: block;
+  margin-top: 3px;
+  color: var(--cyan);
+  font-size: 9px;
+}
+
+.takt-card strong {
+  color: var(--cyan);
+  font: 800 clamp(50px, 5.5vw, 102px)/0.92 "Bahnschrift", sans-serif;
+}
+
+.takt-card em {
+  align-self: flex-end;
+  margin: 0 0 7px 5px;
+  color: #80a3b7;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.takt-card.overdue {
+  border-color: #7d3541 !important;
+  background: #2b1219 !important;
+}
+
+.takt-card.overdue strong,
+.takt-card.overdue small {
+  color: var(--red);
+}
+
+.board-footer {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  background: #091726;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.footer-stat {
+  min-width: 0;
+  padding: 13px 11px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.footer-stat + .footer-stat {
+  border-left: 1px solid var(--line);
+}
+
+.footer-stat > span {
+  width: 100%;
+}
+
+.footer-stat strong {
+  display: inline-block;
+  margin-top: 6px;
+  font: 800 clamp(24px, 2.3vw, 44px)/1 "Bahnschrift", sans-serif;
+}
+
+.footer-stat small {
+  align-self: flex-end;
+  margin: 0 0 3px 5px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.footer-stat .time-value,
+.footer-stat.attendance strong {
+  font-size: clamp(17px, 1.65vw, 31px);
+  letter-spacing: 0.03em;
+}
+
+/* Excel工作簿中“53寸智能电视显示界面”的1:1业务版式。 */
+.line-board.excel-board {
+  position: relative;
+  width: min(100cqw, 179.913cqh);
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 824 / 458;
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: 14.5% 85.5%;
+  overflow: hidden;
+  border: 0.72cqw solid #101010;
+  background: #000;
+  color: #f5f5f5;
+  box-shadow: 0 0 0 1px #353535, 0 18px 60px rgba(0, 0, 0, 0.5);
+  font-family: SimSun, NSimSun, "Microsoft YaHei", serif;
+}
+
+.excel-board-header {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+
+.excel-board-header h1 {
+  margin: 0;
+  padding-right: 8cqw;
+  color: #00b7ee;
+  font-family: SimHei, "Microsoft YaHei", sans-serif;
+  font-size: 4.35cqw;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
+  text-shadow: 0.18cqw 0.18cqw 0 #005979;
+}
+
+.excel-board-header time {
+  position: absolute;
+  top: 0.85cqw;
+  right: 1.35cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25cqw;
+  color: #f5f5f5;
+  font: italic 800 1.55cqw/1.25 Arial, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.excel-alert-stack {
+  position: absolute;
+  z-index: 8;
+  top: 14.5%;
+  left: 50%;
+  width: min(70%, 58cqw);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.excel-board-alert {
+  padding: 0.45cqw 0.8cqw;
+  border: 0.12cqw solid #d79a24;
+  background: rgba(71, 48, 3, 0.96);
+  color: #ffe09a;
+  font: 700 1.35cqw/1.2 "Microsoft YaHei", sans-serif;
+  text-align: center;
+}
+
+.excel-board-alert.danger {
+  border-color: #e05151;
+  background: rgba(91, 13, 13, 0.96);
+  color: #ffc0c0;
+}
+
+.excel-board-body {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 51.6% 48.4%;
+  background: #000;
+}
+
+.excel-left-panel {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 62% 38%;
+  border-right: 0.24cqw solid #eee;
+}
+
+.excel-project-block {
+  min-width: 0;
+  min-height: 0;
+  padding: 0 1cqw 0.35cqw;
+  display: grid;
+  grid-template-rows: 18% 18% 64%;
+}
+
+.excel-entry-row,
+.excel-vehicle-row {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 36% 64%;
+  align-items: center;
+}
+
+.excel-entry-row > span,
+.excel-vehicle-row > span {
+  font-size: 2.6cqw;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.excel-entry-row > strong {
+  width: 80%;
+  min-width: 0;
+  justify-self: center;
+  padding: 0.42cqw 1.5cqw;
+  overflow: hidden;
+  background: #fff;
+  color: #1429e5;
+  font-family: SimSun, NSimSun, serif;
+  font-size: 2.2cqw;
+  line-height: 1.15;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.excel-vehicle-row {
+  align-items: stretch;
+}
+
+.excel-vehicle-row > span {
+  align-self: center;
+}
+
+.excel-vehicle-column {
+  width: 80%;
+  height: 100%;
+  min-height: 0;
+  justify-self: center;
+  padding: 0.3cqw 0 0.35cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55cqw;
+}
+
+.excel-vehicle-frame {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 0.12cqw solid #bcbcbc;
+  background: #fff;
+}
+
+.excel-vehicle-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.excel-vehicle-empty {
+  color: #555;
+  text-align: center;
+}
+
+.excel-vehicle-empty strong,
+.excel-vehicle-empty small {
+  display: block;
+}
+
+.excel-vehicle-empty strong {
+  font-size: 1.8cqw;
+}
+
+.excel-vehicle-empty small {
+  margin-top: 0.55cqw;
+  font: 500 1.05cqw/1.2 "Microsoft YaHei", sans-serif;
+}
+
+.excel-image-button {
+  position: relative;
+  min-width: 9.6cqw;
+  padding: 0.2cqw 0.8cqw;
+  border: 0.12cqw solid #ddd;
+  background: linear-gradient(#e9e9e9, #a9a9a9);
+  color: #202020;
+  font: 700 1.2cqw/1 SimSun, serif;
+  text-align: center;
+  cursor: pointer;
+}
+
+.excel-image-button.disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.excel-image-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.excel-small-metrics {
+  min-width: 0;
+  min-height: 0;
+  padding: 0.65cqw 0.45cqw 0.45cqw;
+  border-top: 0.24cqw solid #eee;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15cqw;
+}
+
+.excel-small-column {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+.excel-small-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.25cqw 1.5cqw;
+  align-items: center;
+  column-gap: 0.22cqw;
+  font-size: 1.42cqw;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.excel-small-row > span {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+}
+
+.excel-small-row > strong {
+  padding: 0.22cqw 0.15cqw;
+  overflow: hidden;
+  background: #fff;
+  color: #1c31dd;
+  font-family: Arial, sans-serif;
+  font-size: 1.42cqw;
+  line-height: 1;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.excel-small-row.alarm > strong {
+  color: #f20b12;
+}
+
+.excel-small-row > em {
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+}
+
+.excel-kpi-panel {
+  min-width: 0;
+  min-height: 0;
+  padding: 0.35cqw 1.25cqw 0.65cqw;
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+.excel-kpi-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11.2cqw 5.6cqw;
+  align-items: center;
+  column-gap: 0.55cqw;
+  white-space: nowrap;
+}
+
+.excel-kpi-row > span {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 2.85cqw;
+  font-weight: 700;
+  text-overflow: clip;
+}
+
+.excel-kpi-row > strong {
+  min-width: 0;
+  padding: 0.36cqw 0.25cqw;
+  overflow: hidden;
+  background: #fff;
+  color: #f20b12;
+  font: 500 2.9cqw/1 Arial, sans-serif;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.excel-kpi-row > em {
+  font: 700 2.15cqw/1 Arial, sans-serif;
+  font-style: normal;
+}
+
+.excel-kpi-row.variance > strong,
+.excel-kpi-row.rate > strong {
+  color: #f20b12;
+}
+
+.excel-kpi-row.rate > strong {
+  font-size: 2.65cqw;
+}
+
+.power-overlay,
+.boot-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: rgba(3, 8, 13, 0.94);
+}
+
+.power-box,
+.boot-box {
+  width: min(430px, calc(100% - 40px));
+  padding: 34px;
+  border: 1px solid #5c3440;
+  background: #101820;
+  text-align: center;
+  box-shadow: 0 22px 80px rgba(0, 0, 0, 0.45);
+}
+
+.power-symbol {
+  display: inline-grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  color: var(--red);
+  font: 800 16px/1 "Bahnschrift", sans-serif;
+}
+
+.power-box h2 {
+  margin: 18px 0 8px;
+  font-size: 24px;
+}
+
+.power-box p,
+.boot-box p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.power-box button {
+  margin-top: 22px;
+  border-color: #3d775d;
+  background: #173b2b;
+  color: #8ff0bc;
+}
+
+.control-panel {
+  min-height: 0;
+  padding: 15px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  background: #0a1724;
+  scrollbar-color: #31506a #0b1927;
+  scrollbar-width: thin;
+}
+
+.console-heading {
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.console-heading h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+}
+
+.console-live {
+  padding: 5px 7px;
+  border: 1px solid #2b7350;
+  color: var(--green);
+  font: 800 9px/1 "Bahnschrift", sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.console-section {
+  margin: 0 0 12px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  background: #0d1b2a;
+}
+
+details.console-section {
+  padding: 0;
+}
+
+details.console-section > summary {
+  padding: 13px;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  list-style-position: inside;
+}
+
+details.console-section[open] > summary {
+  border-bottom-color: var(--line);
+}
+
+.section-title {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-title h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.section-title p,
+.test-header p {
+  margin: 4px 0 0;
+  font-size: 9px;
+}
+
+.section-title > span {
+  color: var(--cyan);
+  font: 700 9px/1 "Bahnschrift", sans-serif;
+  white-space: nowrap;
+}
+
+.contact-buttons {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.contact-button {
+  min-height: 96px;
+  border: 1px solid #34536a;
+  background: #132536;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.24);
+}
+
+.contact-button:hover {
+  border-color: #6c8ca3;
+}
+
+.contact-button > span {
+  color: #7f98aa;
+  font: 700 8px/1 "Bahnschrift", sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.contact-button strong {
+  margin: 8px 0 5px;
+  font-size: 15px;
+}
+
+.contact-button small {
+  font-size: 9px;
+  color: #88a0b1;
+}
+
+.contact-button.start {
+  border-top: 4px solid var(--green);
+}
+
+.contact-button.stop {
+  border-top: 4px solid var(--red);
+}
+
+.contact-button.count {
+  border-top: 4px solid var(--amber);
+}
+
+.secondary-action.full {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.config-form {
+  padding: 13px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.config-form label {
+  min-width: 0;
+}
+
+.config-form label > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #8fa7b9;
+  font-size: 9px;
+}
+
+.config-form input:not([type="file"]) {
+  width: 100%;
+  height: 35px;
+  border: 1px solid #2a455b;
+  border-radius: 0;
+  background: #091725;
+  color: #ecf5fa;
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+.config-form input:focus {
+  border-color: var(--cyan);
+  box-shadow: inset 3px 0 0 var(--cyan);
+}
+
+.wide-field {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.primary-action {
+  border-color: #277054;
+  background: #17402e;
+  color: #a0f4c8;
+}
+
+.danger-action {
+  border-color: #6a3440;
+  background: #351b22;
+  color: #ffacb6;
+}
+
+.file-action {
+  min-height: 38px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.file-action input {
+  display: none;
+}
+
+.file-action.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.speed-row {
+  padding: 12px 13px 0;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.speed-row > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.speed-row > div {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+}
+
+.speed-row button {
+  height: 30px;
+  border: 1px solid #2b465c;
+  background: #0a1724;
+  font: 700 10px/1 "Bahnschrift", sans-serif;
+  cursor: pointer;
+}
+
+.speed-row button + button {
+  border-left: 0;
+}
+
+.speed-row button.selected {
+  border-color: var(--cyan);
+  background: #12364a;
+  color: var(--cyan);
+}
+
+.fault-grid {
+  padding: 10px 13px 13px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.fault-grid button {
+  min-height: 54px;
+  padding: 9px 10px;
+  border: 1px solid #2b465c;
+  background: #101f2e;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fault-grid button span,
+.fault-grid button strong {
+  display: block;
+}
+
+.fault-grid button span {
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.fault-grid button strong {
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.fault-grid button.fault-active,
+.fault-grid button.fault-danger:hover {
+  border-color: #7b3945;
+  background: #32171e;
+  color: #ff9aa6;
+}
+
+.test-header {
+  padding: 12px 13px;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.test-header p {
+  margin: 0;
+}
+
+.test-results {
+  padding: 0 13px 13px;
+}
+
+.test-score {
+  padding: 8px;
+  border: 1px solid #713541;
+  background: #31171e;
+  color: #ffa4af;
+  text-align: center;
+  font: 800 12px/1 "Bahnschrift", sans-serif;
+}
+
+.test-score.pass {
+  border-color: #2f7857;
+  background: #143a2a;
+  color: #8eecb8;
+}
+
+.test-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  gap: 9px;
+}
+
+.test-item > span {
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.test-item strong,
+.test-item small {
+  display: block;
+}
+
+.test-item strong {
+  font-size: 10px;
+}
+
+.test-item small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.event-section {
+  padding-bottom: 0;
+}
+
+.event-list {
+  max-height: 330px;
+  margin: 10px -13px 0;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+}
+
+.event-row {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px;
+}
+
+.event-row time {
+  color: #70889a;
+  font: 700 8px/1.4 "Bahnschrift", monospace;
+}
+
+.event-row strong {
+  display: block;
+  font-size: 9px;
+}
+
+.event-row p {
+  margin: 3px 0 0;
+  font-size: 8px;
+  line-height: 1.45;
+}
+
+.event-row.success {
+  box-shadow: inset 3px 0 0 var(--green);
+}
+
+.event-row.warning {
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.event-row.danger {
+  box-shadow: inset 3px 0 0 var(--red);
+}
+
+.boot-overlay {
+  position: fixed;
+  z-index: 100;
+}
+
+.boot-box {
+  border-color: #28566f;
+}
+
+.boot-box > span {
+  display: block;
+  color: var(--cyan);
+  font: 800 11px/1 "Bahnschrift", sans-serif;
+  letter-spacing: 0.2em;
+}
+
+.boot-box strong {
+  display: block;
+  margin: 14px 0 8px;
+  font-size: 18px;
+}
+
+.board-stage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  background: #000;
+}
+
+.board-stage:fullscreen .line-board {
+  width: min(100cqw, 179.913cqh);
+  height: auto;
+  min-height: 0;
+  max-width: 100vw;
+  max-height: 100vh;
+  border-width: 0.72cqw;
+  grid-template-rows: 14.5% 85.5%;
+}
+
+@media (max-width: 1220px) {
+  .simulator-workspace {
+    height: auto;
+    min-height: calc(100vh - 72px);
+    grid-template-columns: 1fr;
+  }
+
+  .board-stage {
+    min-height: 680px;
+  }
+
+  .control-panel {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 820px) {
+  .app-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar-actions,
+  .save-indicator {
+    width: 100%;
+  }
+
+  .simulator-workspace {
+    padding: 8px;
+  }
+
+  .board-stage {
+    min-height: 980px;
+    overflow: auto;
+  }
+
+  .line-board {
+    min-width: 700px;
+  }
+
+  .config-form,
+  .form-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .wide-field {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
